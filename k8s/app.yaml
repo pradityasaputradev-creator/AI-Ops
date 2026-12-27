@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-ops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-ops-app
+  template:
+    metadata:
+      labels:
+        app: ai-ops-app
+    spec:
+      containers:
+        - name: app
+          image: ai-ops-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-ops-app
+spec:
+  selector:
+    app: ai-ops-app
+  ports:
+    - port: 8080
+      targetPort: 8080
