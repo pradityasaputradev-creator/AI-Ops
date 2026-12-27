@@ -24,7 +24,7 @@ Saat error aplikasi melonjak, Prometheus mendeteksinya, Alertmanager mengirim al
 ## Cara kerja
 
 ```mermaid
-flowchart TD
+flowchart LR
     U([Pengguna]) --> A[App Go]
     A -- /metrics --> P[Prometheus]
     P -- alarm --> M[Alertmanager]
@@ -71,4 +71,5 @@ AKSI: app di-restart
 - [ ] Notifikasi Telegram atau Discord
 - [ ] Ringkasan akar masalah dengan LLM
 - [ ] Terraform drift detector
+
 
